@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate, useLocation, Outlet } from "react-router-dom";
 import {
   FaBell,
   FaUserCircle,
@@ -28,23 +29,45 @@ import "../assets/styles/Dashboard.css";
 const Dashboard = () => {
   const [collapsed, setCollapsed] = useState(false);
   const [leadOpen, setLeadOpen] = useState(false);
-  const [active, setActive] = useState("Dashboard Overview");
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const menuItems = [
-    { name: "Dashboard Overview", icon: <FaTachometerAlt /> },
-    { name: "Clients", icon: <FaUsers /> },
-    { name: "Sales", icon: <FaChartLine /> },
-    { name: "Invoices", icon: <FaFileInvoice /> },
-    { name: "Payments", icon: <FaMoneyBill /> },
-    { name: "Projects", icon: <FaProjectDiagram /> },
-    { name: "Tasks", icon: <FaTasks /> },
-    { name: "Employees", icon: <FaUserTie /> },
-    { name: "Attendance", icon: <FaClock /> },
-    { name: "Reports", icon: <FaChartBar /> },
-    { name: "Analytics", icon: <FaChartBar /> },
-    { name: "Settings", icon: <FaCog /> },
-    { name: "Logout", icon: <FaSignOutAlt /> },
+    { name: "Dashboard Overview", path: "/", icon: <FaTachometerAlt /> },
+    { name: "Clients", path: "/clients", icon: <FaUsers /> },
+    { name: "Sales", path: "/sales", icon: <FaChartLine /> },
+    { name: "Invoices", path: "/invoices", icon: <FaFileInvoice /> },
+    { name: "Payments", path: "/payments", icon: <FaMoneyBill /> },
+    { name: "Projects", path: "/projects", icon: <FaProjectDiagram /> },
+    { name: "Tasks", path: "/tasks", icon: <FaTasks /> },
+    { name: "Employees", path: "/employees", icon: <FaUserTie /> },
+    { name: "Attendance", path: "/attendance", icon: <FaClock /> },
+    { name: "Reports", path: "/reports", icon: <FaChartBar /> },
+    { name: "Analytics", path: "/analytics", icon: <FaChartBar /> },
+    { name: "Settings", path: "/settings", icon: <FaCog /> },
+    { name: "Logout", path: "/logout", icon: <FaSignOutAlt /> },
   ];
+
+  const submenuItems = [
+    { name: "Leads", path: "/leads", icon: <FaList /> },
+    { name: "Deals", path: "/deals", icon: <FaFileAlt /> },
+    { name: "Renewal", path: "/renewal", icon: <FaClipboardList /> },
+    { name: "Sales Reports", path: "/sales-reports", icon: <FaChartBar /> },
+    { name: "Calendar", path: "/calendar", icon: <FaCalendarAlt /> },
+  ];
+
+  const isActive = (path) => location.pathname === path;
+  const isSubmenuActive = submenuItems.some((item) => isActive(item.path));
+  const isLeadManagementActive =
+    location.pathname.startsWith("/leads") ||
+    location.pathname.startsWith("/deals") ||
+    location.pathname.startsWith("/renewal") ||
+    location.pathname.startsWith("/sales-reports") ||
+    location.pathname.startsWith("/calendar");
+
+  const handleNavigation = (path) => {
+    navigate(path);
+  };
 
   return (
     <div className={`dashboard-wrapper ${collapsed ? "collapsed" : ""}`}>
@@ -57,16 +80,16 @@ const Dashboard = () => {
 
         {/* Dashboard Overview FIRST */}
         <div
-          className={`menu-item ${active === "Dashboard Overview" ? "active" : ""}`}
-          onClick={() => setActive("Dashboard Overview")}
+          className={`menu-item ${isActive("/") ? "active" : ""}`}
+          onClick={() => handleNavigation("/")}
         >
           <FaTachometerAlt />
           {!collapsed && <span>Dashboard Overview</span>}
         </div>
 
-        {/* Lead Management BELOW Dashboard */}
+        {/* Lead Management */}
         <div
-          className={`menu-item ${active.includes("Lead") ? "active" : ""}`}
+          className={`menu-item ${isLeadManagementActive ? "active" : ""}`}
           onClick={() => setLeadOpen(!leadOpen)}
         >
           <FaClipboardList />
@@ -82,17 +105,11 @@ const Dashboard = () => {
 
         {leadOpen &&
           !collapsed &&
-          [
-            { name: "Leads", icon: <FaList /> },
-            { name: "Deals", icon: <FaFileAlt /> },
-            { name: "Renewal", icon: <FaClipboardList /> },
-            { name: "Sales Reports", icon: <FaChartBar /> },
-            { name: "Calendar", icon: <FaCalendarAlt /> },
-          ].map((sub) => (
+          submenuItems.map((sub) => (
             <div
               key={sub.name}
-              className={`submenu-item ${active === sub.name ? "active" : ""}`}
-              onClick={() => setActive(sub.name)}
+              className={`submenu-item ${isActive(sub.path) ? "active" : ""}`}
+              onClick={() => handleNavigation(sub.path)}
             >
               {sub.icon}
               <span>{sub.name}</span>
@@ -105,8 +122,8 @@ const Dashboard = () => {
           .map((item) => (
             <div
               key={item.name}
-              className={`menu-item ${active === item.name ? "active" : ""}`}
-              onClick={() => setActive(item.name)}
+              className={`menu-item ${isActive(item.path) ? "active" : ""}`}
+              onClick={() => handleNavigation(item.path)}
             >
               {item.icon}
               {!collapsed && <span>{item.name}</span>}
@@ -125,11 +142,6 @@ const Dashboard = () => {
               <span className="badge">3</span>
             </div>
 
-            {/* <div className="profile">
-              <FaUserCircle size={28} />
-              <span>Govind</span>
-            </div> */}
-
             <div className="profile-card">
               <div className="profile-info">
                 <span className="profile-name">Govind Manoj</span>
@@ -146,8 +158,7 @@ const Dashboard = () => {
         </div>
 
         <div className="content">
-          <h1>{active}</h1>
-          <p>Main dashboard content here.</p>
+          <Outlet />
         </div>
       </div>
     </div>
