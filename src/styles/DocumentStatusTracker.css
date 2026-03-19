@@ -1,0 +1,218 @@
+/* Document Status Tracker Styles */
+.document-status-tracker {
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.status-header .d-flex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-icon {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.status-icon.success {
+  color: #28a745;
+}
+
+.status-icon.warning {
+  color: #ffc107;
+}
+
+.status-icon.danger {
+  color: #dc3545;
+}
+
+.status-icon.info {
+  color: #17a2b8;
+}
+
+.status-label {
+  font-weight: 600;
+  color: #495057;
+}
+
+/* Progress Bar */
+.status-progress {
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+.progress {
+  height: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  transition: width 0.6s ease;
+}
+
+/* Status Details */
+.status-details {
+  margin-top: 16px;
+}
+
+.status-detail-value {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* Processing Steps */
+.processing-steps {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #dee2e6;
+}
+
+.processing-steps strong {
+  color: #495057;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background-color: white;
+  border-radius: 6px;
+  border-left: 3px solid #dee2e6;
+  transition: all 0.3s ease;
+}
+
+.step-item.completed {
+  border-left-color: #28a745;
+  background-color: #f0f9f6;
+}
+
+.step-item.in-progress {
+  border-left-color: #17a2b8;
+  background-color: #f0f7fa;
+}
+
+.step-item.pending {
+  border-left-color: #ffc107;
+  background-color: #fffbf0;
+}
+
+.step-status {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-status svg {
+  font-size: 18px;
+}
+
+.step-info {
+  flex: 1;
+}
+
+.step-name {
+  margin: 0 0 4px 0;
+  font-weight: 500;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 6px;
+  border: none;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.alert-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+/* Auto-refresh Toggle */
+.auto-refresh-toggle {
+  padding: 12px;
+  background-color: white;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.auto-refresh-toggle .form-check-input {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.auto-refresh-toggle .form-check-label {
+  cursor: pointer;
+  margin-bottom: 0;
+  font-size: 14px;
+  color: #495057;
+}
+
+/* Spinner */
+.spinner-border {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .document-status-tracker {
+    padding: 16px;
+  }
+
+  .status-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .steps-list {
+    gap: 10px;
+  }
+
+  .step-item {
+    padding: 10px;
+  }
+}

@@ -19,6 +19,7 @@ import Renewal from "./pages/Renewal";
 import SalesReports from "./pages/SalesReports";
 import Calendar from "./pages/Calendar";
 import Logout from "./pages/Logout";
+import Documents from "./pages/Documents";
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
         <Route path="/renewal" element={<Renewal />} />
         <Route path="/sales-reports" element={<SalesReports />} />
         <Route path="/calendar" element={<Calendar />} />
+        <Route path="/documents" element={<Documents />} />
         <Route path="/logout" element={<Logout />} />
       </Route>
       <Route

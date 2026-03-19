@@ -1,0 +1,82 @@
+/* Document Viewer Styles */
+.document-preview {
+  margin: 20px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-preview {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+}
+
+.pdf-preview iframe {
+  border: none;
+}
+
+.image-preview {
+  background-color: #f8f9fa;
+  padding: 20px;
+}
+
+.image-preview img {
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.office-preview,
+.unsupported-preview {
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+}
+
+.document-info {
+  background-color: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.document-info p {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.document-info strong {
+  color: #495057;
+}
+
+/* Modal */
+.modal-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.modal-title {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .document-preview {
+    min-height: 400px;
+  }
+
+  .document-info {
+    padding: 12px;
+  }
+
+  .document-info .row {
+    margin-bottom: 12px;
+  }
+
+  .document-info .row:last-child {
+    margin-bottom: 0;
+  }
+}
